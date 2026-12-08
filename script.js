@@ -364,17 +364,14 @@ function applyTheme(theme, { animate = false } = {}) {
         return;
     }
 
-    if (typeof document.startViewTransition === 'function') {
-        document.startViewTransition(run);
-        return;
-    }
-
+    // CSS theme-animating keeps header, gutters, and page on one clock.
+    // View Transitions leave sticky chrome / scrollbar gutters lagging.
     document.documentElement.classList.add('theme-animating');
     run();
     window.clearTimeout(themeAnimTimer);
     themeAnimTimer = window.setTimeout(() => {
         document.documentElement.classList.remove('theme-animating');
-    }, 480);
+    }, 520);
 }
 
 function enterPage() {
@@ -700,7 +697,7 @@ function initReveals() {
 
 const DOWNLOAD_WORKER_BASE = 'https://axis-downloads.axis-browser-dl.workers.dev';
 const DIRECT_DMG_URL =
-    'https://media.githubusercontent.com/media/AbdelrahmanBerchan/axis.github.io/main/downloads/Axis-0.3.2-a-arm64.dmg';
+    'https://media.githubusercontent.com/media/AbdelrahmanBerchan/axis.github.io/main/downloads/Axis-0.3.3-arm64.dmg';
 const DEVICE_STORAGE_KEY = 'axis_device_id';
 
 function getAxisDeviceId() {
@@ -730,6 +727,87 @@ function recordMacDownload() {
     fetch(url, { method: 'GET', redirect: 'manual', mode: 'cors', credentials: 'omit' }).catch(() => {});
 }
 
+const gkModal = document.getElementById('gk-modal');
+let gkLastFocus = null;
+let gkCloseTimer = 0;
+
+function openGatekeeperModal() {
+    if (!gkModal) return;
+    if (!gkModal.hidden && gkModal.classList.contains('is-open')) return;
+    if (gkCloseTimer) {
+        window.clearTimeout(gkCloseTimer);
+        gkCloseTimer = 0;
+    }
+    gkLastFocus = document.activeElement;
+    gkModal.hidden = false;
+    gkModal.classList.remove('is-closing');
+    document.documentElement.classList.add('gk-open');
+    // Next frame so the closed styles paint before the open transition.
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            gkModal.classList.add('is-open');
+            const focusBtn = gkModal.querySelector('.gk-modal-done') || gkModal.querySelector('[data-gk-close]');
+            if (focusBtn) focusBtn.focus();
+        });
+    });
+}
+
+function finishGatekeeperClose() {
+    if (!gkModal) return;
+    if (gkCloseTimer) {
+        window.clearTimeout(gkCloseTimer);
+        gkCloseTimer = 0;
+    }
+    if (gkModal.hidden && !gkModal.classList.contains('is-closing') && !gkModal.classList.contains('is-open')) {
+        return;
+    }
+    gkModal.hidden = true;
+    gkModal.classList.remove('is-open', 'is-closing');
+    document.documentElement.classList.remove('gk-open');
+    if (gkLastFocus && typeof gkLastFocus.focus === 'function') {
+        try {
+            gkLastFocus.focus();
+        } catch {
+            /* ignore */
+        }
+    }
+    gkLastFocus = null;
+}
+
+function closeGatekeeperModal() {
+    if (!gkModal || gkModal.hidden || gkModal.classList.contains('is-closing')) return;
+    if (!gkModal.classList.contains('is-open')) {
+        finishGatekeeperClose();
+        return;
+    }
+    gkModal.classList.remove('is-open');
+    gkModal.classList.add('is-closing');
+    const panel = gkModal.querySelector('.gk-modal-panel');
+    const onEnd = (e) => {
+        if (e.target !== panel || (e.propertyName !== 'opacity' && e.propertyName !== 'transform')) return;
+        panel.removeEventListener('transitionend', onEnd);
+        finishGatekeeperClose();
+    };
+    if (panel) panel.addEventListener('transitionend', onEnd);
+    if (gkCloseTimer) window.clearTimeout(gkCloseTimer);
+    gkCloseTimer = window.setTimeout(finishGatekeeperClose, 480);
+}
+
+if (gkModal) {
+    gkModal.addEventListener('click', (e) => {
+        const target = e.target;
+        if (target && target.closest && target.closest('[data-gk-close]')) {
+            closeGatekeeperModal();
+        }
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !gkModal.hidden) {
+            e.preventDefault();
+            closeGatekeeperModal();
+        }
+    });
+}
+
 const macBtn = document.getElementById('download-mac');
 if (macBtn) {
     macBtn.href = macDownloadUrl();
@@ -746,6 +824,8 @@ if (macBtn) {
             }
         }
         recordMacDownload();
+        // Let the browser start the download, then explain Gatekeeper.
+        window.setTimeout(openGatekeeperModal, 180);
         let ticks = 0;
         const timer = setInterval(() => {
             refreshMacDownloadCount();

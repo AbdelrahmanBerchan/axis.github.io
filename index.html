@@ -20,12 +20,12 @@
     <meta property="og:description" content="Open source, privacy first, and fast. A lightweight browser with a minimal interface.">
     <meta property="og:type" content="website">
     <link rel="icon" href="Axis_logo.png" type="image/png">
-    <link rel="stylesheet" href="styles.css?v=theme-manual-1">
+    <link rel="stylesheet" href="styles.css?v=theme-sync-1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1PCWZFPMH9"></script>
-    <script src="analytics.js?v=ga1"></script>
+    <script src="analytics.js?v=theme-shots-3"></script>
     <script>
         window.gtag('config', 'AW-18527990537');
         // Ads conversion for the download button. Returns true so the
@@ -136,7 +136,27 @@
                 <div class="hero-stage reveal">
                     <div class="hero-frame" data-tilt>
                         <div class="frame-shine" aria-hidden="true"></div>
-                        <img src="browser-mockup-hero.png" alt="" data-i18n-alt="hero.mockupAlt" class="hero-shot">
+                        <div class="theme-shot">
+                            <img
+                                src="browser-mockup-hero-dark.jpg"
+                                alt=""
+                                data-i18n-alt="hero.mockupAlt"
+                                class="theme-shot-img theme-shot-dark hero-shot"
+                                width="1024"
+                                height="704"
+                                decoding="async"
+                                fetchpriority="high"
+                            >
+                            <img
+                                src="browser-mockup-hero-light.jpg"
+                                alt=""
+                                class="theme-shot-img theme-shot-light hero-shot"
+                                width="1024"
+                                height="704"
+                                decoding="async"
+                                aria-hidden="true"
+                            >
+                        </div>
                     </div>
                 </div>
             </div>
@@ -206,7 +226,28 @@
                 <div class="features-media reveal">
                     <div class="media-frame" data-tilt>
                         <div class="frame-shine" aria-hidden="true"></div>
-                        <img src="browser-mockup-productivity.png" alt="" data-i18n-alt="features.mockupAlt" loading="lazy">
+                        <div class="theme-shot">
+                            <img
+                                src="browser-mockup-productivity-dark.jpg"
+                                alt=""
+                                data-i18n-alt="features.mockupAlt"
+                                class="theme-shot-img theme-shot-dark"
+                                width="1024"
+                                height="704"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                            <img
+                                src="browser-mockup-productivity-light.jpg"
+                                alt=""
+                                class="theme-shot-img theme-shot-light"
+                                width="1024"
+                                height="704"
+                                loading="lazy"
+                                decoding="async"
+                                aria-hidden="true"
+                            >
+                        </div>
                     </div>
                 </div>
             </div>
@@ -268,7 +309,28 @@
                     <div class="values-media reveal">
                         <div class="media-frame" data-tilt>
                             <div class="frame-shine" aria-hidden="true"></div>
-                            <img src="browser-mockup-values.png" alt="" data-i18n-alt="values.mockupAlt" loading="lazy">
+                            <div class="theme-shot">
+                                <img
+                                    src="browser-mockup-values-dark.jpg"
+                                    alt=""
+                                    data-i18n-alt="values.mockupAlt"
+                                    class="theme-shot-img theme-shot-dark"
+                                    width="1024"
+                                    height="704"
+                                    loading="lazy"
+                                    decoding="async"
+                                >
+                                <img
+                                    src="browser-mockup-values-light.jpg"
+                                    alt=""
+                                    class="theme-shot-img theme-shot-light"
+                                    width="1024"
+                                    height="704"
+                                    loading="lazy"
+                                    decoding="async"
+                                    aria-hidden="true"
+                                >
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -288,7 +350,7 @@
                         </span>
                         <span class="download-primary-copy">
                             <span class="download-primary-label" data-i18n="hero.download">Download for macOS</span>
-                            <span class="download-primary-meta" data-i18n-template="download.meta">Apple Silicon v0.3.2a <span id="mac-download-count">…</span> downloads</span>
+                            <span class="download-primary-meta" data-i18n-template="download.meta">Apple Silicon v0.3.3 <span id="mac-download-count">…</span> downloads</span>
                         </span>
                         <span class="download-primary-arrow" aria-hidden="true">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5v10.5M8.5 12.5 12 16l3.5-3.5M6 19.5h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -341,8 +403,39 @@
         </div>
     </footer>
 
-    <script src="i18n.js?v=v032a2"></script>
-    <script src="script.js?v=v032a2-ads1"></script>
+    <div class="gk-modal" id="gk-modal" hidden>
+        <div class="gk-modal-backdrop" data-gk-close tabindex="-1" aria-hidden="true"></div>
+        <div
+            class="gk-modal-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="gk-modal-title"
+            aria-describedby="gk-modal-desc"
+        >
+            <button type="button" class="gk-modal-close" data-gk-close data-i18n-aria="gk.close" aria-label="Close">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+            </button>
+            <p class="eyebrow gk-modal-eyebrow" data-i18n="gk.eyebrow">Download started</p>
+            <h2 class="gk-modal-title" id="gk-modal-title" data-i18n="gk.title">How to open Axis on macOS</h2>
+            <p class="section-lead gk-modal-desc" id="gk-modal-desc" data-i18n="gk.desc">
+                Axis is unsigned, so Apple Gatekeeper may say the app is damaged or cannot be opened. That warning is normal. The file is fine.
+            </p>
+            <ol class="gk-modal-steps">
+                <li data-i18n="gk.step1" data-i18n-html>Open the DMG and drag <strong>Axis</strong> into <strong>Applications</strong>.</li>
+                <li data-i18n="gk.step2" data-i18n-html>In Applications, <strong>right click Axis.app</strong> and choose <strong>Open</strong>. Then press <strong>Open</strong> again in the dialog.</li>
+                <li data-i18n="gk.step3" data-i18n-html>If macOS still blocks it, open <strong>System Settings → Privacy &amp; Security</strong>, scroll to the Axis message, and choose <strong>Open Anyway</strong>.</li>
+            </ol>
+            <p class="download-note gk-modal-note" data-i18n="gk.note">
+                You only need to do this the first time. After that, Axis opens like any other app.
+            </p>
+            <button type="button" class="btn btn-solid gk-modal-done" data-gk-close data-i18n="gk.done">Got it</button>
+        </div>
+    </div>
+
+    <script src="i18n.js?v=theme-shots-3"></script>
+    <script src="script.js?v=theme-sync-1"></script>
 </body>
 </html>
 

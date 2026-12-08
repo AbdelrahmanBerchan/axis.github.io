@@ -1,5 +1,52 @@
 /* Axis Browser. Simple ink and bone — spacing + tilt restored */
 
+/* Interpolatable theme colors so header / gutters / page share one fade */
+@property --ink {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #0c0b0a;
+}
+@property --ink-2 {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #151210;
+}
+@property --ink-3 {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #1c1814;
+}
+@property --bone {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #ebe6dc;
+}
+@property --header-bg {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #0c0b0a;
+}
+@property --header-bg-solid {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #0c0b0a;
+}
+@property --btn-solid-bg {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #ebe6dc;
+}
+@property --btn-solid-fg {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #0c0b0a;
+}
+@property --grain-opacity {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0.055;
+}
+
 :root {
     --ink: #0c0b0a;
     --ink-2: #151210;
@@ -27,6 +74,7 @@
     --radius-2xl: 2.6rem;
     --radius-pill: 999px;
     --grain-opacity: 0.055;
+    --theme-fade: 0.45s;
     color-scheme: dark;
 }
 
@@ -56,6 +104,12 @@ html {
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--header) + 1rem);
     scrollbar-gutter: stable both-edges;
+    background-color: var(--ink);
+    color-scheme: dark;
+}
+
+html[data-theme="light"] {
+    color-scheme: light;
 }
 
 body {
@@ -89,12 +143,26 @@ html.is-entered .page-enter {
     }
 }
 
-/* Smooth theme crossfade without fighting every property forever */
+/* Theme colors interpolate via @property; keep chrome on the same clock */
+html,
+body,
+.stage,
+.site-header,
+.stage-grain {
+    transition:
+        background-color var(--theme-fade) var(--ease),
+        background var(--theme-fade) var(--ease),
+        color var(--theme-fade) var(--ease),
+        border-color var(--theme-fade) var(--ease),
+        opacity var(--theme-fade) var(--ease);
+}
+
 html.theme-animating,
 html.theme-animating body,
 html.theme-animating .stage,
 html.theme-animating .stage-wash,
 html.theme-animating .site-header,
+html.theme-animating .mobile-nav,
 html.theme-animating .btn,
 html.theme-animating .theme-toggle,
 html.theme-animating .theme-icon,
@@ -110,18 +178,14 @@ html.theme-animating .privacy-card,
 html.theme-animating .value-point,
 html.theme-animating .site-footer {
     transition:
-        background-color 0.45s var(--ease),
-        color 0.45s var(--ease),
-        border-color 0.45s var(--ease),
-        box-shadow 0.45s var(--ease),
-        fill 0.45s var(--ease),
-        stroke 0.45s var(--ease) !important;
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-    animation-duration: 0.4s;
-    animation-timing-function: var(--ease);
+        background-color var(--theme-fade) var(--ease),
+        background var(--theme-fade) var(--ease),
+        color var(--theme-fade) var(--ease),
+        border-color var(--theme-fade) var(--ease),
+        box-shadow var(--theme-fade) var(--ease),
+        fill var(--theme-fade) var(--ease),
+        stroke var(--theme-fade) var(--ease),
+        opacity var(--theme-fade) var(--ease) !important;
 }
 
 img { display: block; max-width: 100%; height: auto; }
@@ -211,10 +275,14 @@ html[data-theme="light"] .stage-wash {
     position: sticky;
     top: 0;
     z-index: 100;
+    -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
     background: var(--header-bg);
     border-bottom: 1px solid transparent;
-    transition: border-color 0.25s ease, background 0.25s ease;
+    transition:
+        border-color var(--theme-fade) var(--ease),
+        background-color var(--theme-fade) var(--ease),
+        background var(--theme-fade) var(--ease);
 }
 
 .site-header.is-scrolled {
@@ -825,6 +893,48 @@ html[data-theme="light"] .lang-option[aria-selected="true"] {
     z-index: 0;
 }
 
+/* Theme-paired mockups: crossfade on light/dark toggle */
+.theme-shot {
+    position: relative;
+    display: grid;
+    isolation: isolate;
+}
+
+.theme-shot-img {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: auto;
+    display: block;
+    opacity: 0;
+    transition: opacity var(--theme-fade) var(--ease);
+    will-change: opacity;
+}
+
+.theme-shot-dark {
+    opacity: 1;
+    z-index: 0;
+}
+
+.theme-shot-light {
+    z-index: 1;
+}
+
+html[data-theme="light"] .theme-shot-dark {
+    opacity: 0;
+}
+
+html[data-theme="light"] .theme-shot-light {
+    opacity: 1;
+}
+
+html[data-theme="dark"] .theme-shot-dark {
+    opacity: 1;
+}
+
+html[data-theme="dark"] .theme-shot-light {
+    opacity: 0;
+}
+
 html[data-theme="light"] .hero-frame,
 html[data-theme="light"] .media-frame {
     box-shadow: 0 22px 48px rgba(28, 24, 20, 0.12);
@@ -1404,6 +1514,186 @@ html[dir="rtl"] .feature-item:nth-child(odd) {
     }
 }
 
+/* Gatekeeper help modal after download */
+.gk-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 12000;
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+}
+
+.gk-modal[hidden] {
+    display: none;
+}
+
+.gk-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 7, 6, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    opacity: 0;
+    transition: opacity 0.42s var(--ease-out);
+}
+
+html[data-theme="light"] .gk-modal-backdrop {
+    background: rgba(28, 24, 20, 0.42);
+}
+
+.gk-modal-panel {
+    position: relative;
+    z-index: 1;
+    width: min(34rem, 100%);
+    max-height: min(90svh, 42rem);
+    overflow: auto;
+    padding: 2rem 1.75rem 1.55rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-2xl);
+    background: var(--ink-3);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+    transition:
+        opacity 0.42s var(--ease-out),
+        transform 0.48s var(--ease);
+}
+
+html[data-theme="light"] .gk-modal-panel {
+    box-shadow: 0 24px 60px rgba(28, 24, 20, 0.18);
+}
+
+.gk-modal.is-open .gk-modal-backdrop {
+    opacity: 1;
+}
+
+.gk-modal.is-open .gk-modal-panel {
+    opacity: 1;
+    transform: none;
+}
+
+.gk-modal.is-closing .gk-modal-backdrop {
+    opacity: 0;
+    transition-duration: 0.32s;
+}
+
+.gk-modal.is-closing .gk-modal-panel {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+    transition-duration: 0.32s;
+}
+
+.gk-modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 2.15rem;
+    height: 2.15rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--bone-mute);
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.gk-modal-close:hover {
+    color: var(--bone);
+    background: var(--accent-soft);
+}
+
+.gk-modal-eyebrow {
+    margin-bottom: 0.85rem;
+}
+
+.gk-modal-title {
+    margin: 0 2rem 0.85rem 0;
+    max-width: 16ch;
+    font-size: clamp(1.7rem, 4vw, 2.35rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+    color: var(--bone);
+}
+
+.gk-modal-desc {
+    margin: 0 0 1.35rem;
+    max-width: none;
+}
+
+.gk-modal-steps {
+    margin: 0 0 1.15rem;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.7rem;
+    counter-reset: gk-step;
+}
+
+.gk-modal-steps li {
+    counter-increment: gk-step;
+    position: relative;
+    padding: 0.2rem 0 0.2rem 2.35rem;
+    color: var(--bone-dim);
+    font-size: 1.02rem;
+    line-height: 1.65;
+}
+
+.gk-modal-steps li::before {
+    content: counter(gk-step);
+    position: absolute;
+    left: 0;
+    top: 0.28rem;
+    width: 1.55rem;
+    height: 1.55rem;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--panel);
+    color: var(--bone);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.gk-modal-steps li strong {
+    color: var(--bone);
+    font-weight: 600;
+}
+
+.gk-modal-note {
+    margin: 0 0 1.35rem;
+    max-width: none;
+    text-align: left;
+}
+
+.gk-modal-done {
+    width: 100%;
+    justify-content: center;
+}
+
+html.gk-open,
+html.gk-open body {
+    overflow: hidden;
+}
+
+@media (max-width: 520px) {
+    .gk-modal-panel {
+        padding: 1.55rem 1.2rem 1.25rem;
+        border-radius: 1.6rem;
+    }
+
+    .gk-modal-title {
+        max-width: none;
+        margin-right: 1.75rem;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .marquee-track,
@@ -1425,4 +1715,9 @@ html[dir="rtl"] .feature-item:nth-child(odd) {
         transition: none !important;
     }
     .frame-shine { display: none; }
+    .gk-modal-backdrop,
+    .gk-modal-panel {
+        transition: none;
+    }
+    .theme-shot-img { transition: none; }
 }
