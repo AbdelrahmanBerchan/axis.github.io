@@ -132,16 +132,6 @@ window.AXIS_I18N = {
       "download.meta": "Apple Silicon v0.3.3. {count} downloads",
       "download.soon": "Coming soon",
       "download.note": "macOS (Apple Silicon) is ready. Follow <a href=\"https://github.com/AbdelrahmanBerchan/Axis-Browser/releases\" target=\"_blank\" rel=\"noopener noreferrer\">releases on GitHub</a> for Windows and Linux.",
-      "download.gatekeeper": "Axis is unsigned, so macOS may say it is damaged or blocked. That is Gatekeeper, not a bad download. Right click Axis.app → Open, or go to <strong>System Settings → Privacy &amp; Security</strong> and choose <strong>Open Anyway</strong>.",
-      "gk.eyebrow": "Download started",
-      "gk.title": "How to open Axis on macOS",
-      "gk.desc": "Axis is unsigned, so Apple Gatekeeper may say the app is damaged or cannot be opened. That warning is normal. The file is fine.",
-      "gk.step1": "Open the DMG and drag <strong>Axis</strong> into <strong>Applications</strong>.",
-      "gk.step2": "In Applications, <strong>right click Axis.app</strong> and choose <strong>Open</strong>. Then press <strong>Open</strong> again in the dialog.",
-      "gk.step3": "If macOS still blocks it, open <strong>System Settings → Privacy &amp; Security</strong>, scroll to the Axis message, and choose <strong>Open Anyway</strong>.",
-      "gk.note": "You only need to do this the first time. After that, Axis opens like any other app.",
-      "gk.done": "Got it",
-      "gk.close": "Close",
       "footer.copy": "© 2026 Axis Browser"
     }
   }

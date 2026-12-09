@@ -20,7 +20,7 @@
     <meta property="og:description" content="Open source, privacy first, and fast. A lightweight browser with a minimal interface.">
     <meta property="og:type" content="website">
     <link rel="icon" href="Axis_logo.png" type="image/png">
-    <link rel="stylesheet" href="styles.css?v=theme-sync-1">
+    <link rel="stylesheet" href="styles.css?v=no-gk-1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -378,9 +378,6 @@
                 <p class="download-note reveal" data-i18n="download.note" data-i18n-html>
                     macOS (Apple Silicon) is ready. Follow <a href="https://github.com/AbdelrahmanBerchan/Axis-Browser/releases" target="_blank" rel="noopener noreferrer">releases on GitHub</a> for Windows and Linux.
                 </p>
-                <p class="download-note reveal" data-i18n="download.gatekeeper" data-i18n-html>
-                    Axis is unsigned, so macOS may say it is damaged or blocked. That is Gatekeeper, not a bad download. Right click Axis.app → Open, or go to <strong>System Settings → Privacy &amp; Security</strong> and choose <strong>Open Anyway</strong>.
-                </p>
             </div>
         </section>
     </main>
@@ -403,39 +400,8 @@
         </div>
     </footer>
 
-    <div class="gk-modal" id="gk-modal" hidden>
-        <div class="gk-modal-backdrop" data-gk-close tabindex="-1" aria-hidden="true"></div>
-        <div
-            class="gk-modal-panel"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="gk-modal-title"
-            aria-describedby="gk-modal-desc"
-        >
-            <button type="button" class="gk-modal-close" data-gk-close data-i18n-aria="gk.close" aria-label="Close">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-                </svg>
-            </button>
-            <p class="eyebrow gk-modal-eyebrow" data-i18n="gk.eyebrow">Download started</p>
-            <h2 class="gk-modal-title" id="gk-modal-title" data-i18n="gk.title">How to open Axis on macOS</h2>
-            <p class="section-lead gk-modal-desc" id="gk-modal-desc" data-i18n="gk.desc">
-                Axis is unsigned, so Apple Gatekeeper may say the app is damaged or cannot be opened. That warning is normal. The file is fine.
-            </p>
-            <ol class="gk-modal-steps">
-                <li data-i18n="gk.step1" data-i18n-html>Open the DMG and drag <strong>Axis</strong> into <strong>Applications</strong>.</li>
-                <li data-i18n="gk.step2" data-i18n-html>In Applications, <strong>right click Axis.app</strong> and choose <strong>Open</strong>. Then press <strong>Open</strong> again in the dialog.</li>
-                <li data-i18n="gk.step3" data-i18n-html>If macOS still blocks it, open <strong>System Settings → Privacy &amp; Security</strong>, scroll to the Axis message, and choose <strong>Open Anyway</strong>.</li>
-            </ol>
-            <p class="download-note gk-modal-note" data-i18n="gk.note">
-                You only need to do this the first time. After that, Axis opens like any other app.
-            </p>
-            <button type="button" class="btn btn-solid gk-modal-done" data-gk-close data-i18n="gk.done">Got it</button>
-        </div>
-    </div>
-
-    <script src="i18n.js?v=theme-shots-3"></script>
-    <script src="script.js?v=theme-sync-1"></script>
+    <script src="i18n.js?v=no-gk-1"></script>
+    <script src="script.js?v=no-gk-1"></script>
 </body>
 </html>
 
